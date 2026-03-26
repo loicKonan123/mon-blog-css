@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fluid SVG Animation</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #0a0a1a 0%, #1a1a3e 50%, #0d1b2a 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+        }
+
+        .container {
+            position: relative;
+            width: 800px;
+            height: 600px;
+        }
+
+        svg {
+            width: 100%;
+            height: 100%;
+            filter: drop-shadow(0 0 40px rgba(100, 200, 255, 0.4));
+        }
+
+        /* Fluid orbit animations with smooth easing */
+        .orbit-fluid {
+            transform-origin: center;
+            animation: orbit-fluid 15s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+        }
+
+        .orbit-fluid-reverse {
+            animation: orbit-fluid-reverse 20s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+        }
+
+        .orbit-fluid-slow {
+            animation: orbit-fluid 35s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+        }
+
+        @keyframes orbit-fluid {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes orbit-fluid-reverse {
+            0% { transform: rotate(360deg); }
+            100% { transform: rotate(0deg); }
+        }
+
+        /* Smooth pulse with organic feel */
+        .pulse-fluid {
+            animation: pulse-fluid 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+
+        .pulse-fluid-fast {
+            animation: pulse-fluid 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+
+        .pulse-fluid-slow {
+            animation: pulse-fluid 5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+
+        @keyframes pulse-fluid {
+            0%, 100% { 
+                opacity: 0.5; 
+                transform: scale(1);
+                filter: blur(0px);
+            }
+            50% { 
+                opacity: 1; 
+                transform: scale(1.15);
+                filter: blur(2px);
+            }
+        }
+
+        /* Organic float animation */
+        .float-fluid {
+            animation: float-fluid 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+
+        .float-fluid-delayed {
+            animation: float-fluid 4s cubic-bezier(0.4, 0, 0.6, 1) infinite 2s;
+        }
+
+        .float-fluid-delayed-2 {
+            animation: float-fluid 4s cubic-bezier(0.4, 0, 0.6, 1) infinite 1s;
+        }
+
+        @keyframes float-fluid {
+            0%, 100% { 
+                transform: translateY(0px) rotate(0deg);
+            }
+            25% {
+                transform: translateY(-15px) rotate(2deg);
+            }
+            50% { 
+                transform: translateY(-25px) rotate(0deg);
+            }
+            75% {
+                transform: translateY(-15px) rotate(-2deg);
+            }
+        }
+
+        /* Smooth glow effect */
+        .glow-fluid {
+            animation: glow-fluid 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow-fluid {
+            0% { 
+                filter: drop-shadow(0 0 10px rgba(100, 200, 255, 0.4));
+                opacity: 0.7;
+            }
+            100% { 
+                filter: drop-shadow(0 0 35px rgba(100, 200, 255, 1));
+                opacity: 1;
+            }
+        }
+
+        /* Fluid spin */
+        .spin-fluid {
+            transform-origin: center;
+            animation: spin-fluid 10s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+        }
+
+        .spin-fluid-fast {
+            animation: spin-fluid 5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+        }
+
+        .spin-fluid-slow {
+            animation: spin-fluid 25s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+        }
+
+        @keyframes spin-fluid {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Flowing path animation */
+        .flow-path {
+            stroke-dasharray: 1500;
+            stroke-dashoffset: 1500;
+            animation: flow 5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+
+        @keyframes flow {
+            0% { stroke-dashoffset: 1500; opacity: 0.3; }
+            50% { stroke-dashoffset: 0; opacity: 1; }
+            100% { stroke-dashoffset: -1500; opacity: 0.3; }
+        }
+
+        /* Color morph animation */
+        .color-morph {
+            animation: color-morph 8s ease-in-out infinite;
+        }
+
+        @keyframes color-morph {
+            0%, 100% { fill: url(#gradient1); }
+            25% { fill: url(#gradient2); }
+            50% { fill: url(#gradient3); }
+            75% { fill: url(#gradient4); }
+        }
+
+        /* Wave flow animation */
+        .wave-fluid {
+            animation: wave-fluid 5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+
+        .wave-fluid-delayed {
+            animation: wave-fluid 5s cubic-bezier(0.4, 0, 0.6, 1) infinite 1.5s;
+        }
+
+        .wave-fluid-delayed-2 {
+            animation: wave-fluid 5s cubic-bezier(0.4, 0, 0.6, 1) infinite 3s;
+        }
+
+        @keyframes wave-fluid {
+            0%, 100% { 
+                transform: scaleY(1) translateX(0);
+                opacity: 0.5;
+            }
+            50% { 
+                transform: scaleY(1.3) translateX(10px);
+                opacity: 0.8;
+            }
+        }
+
+        /* Particle flow */
+        .particle-fluid {
+            animation: particle-fluid 7s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+
+        .particle-fluid:nth-child(2) { animation-delay: 1.4s; }
+        .particle-fluid:nth-child(3) { animation-delay: 2.8s; }
+        .particle-fluid:nth-child(4) { animation-delay: 4.2s; }
+        .particle-fluid:nth-child(5) { animation-delay: 5.6s; }
+
+        @keyframes particle-fluid {
+            0% { 
+                opacity: 0;
+                transform: translate(0, 0) scale(0);
+                filter: blur(0px);
+            }
+            20% {
+                opacity: 1;
+                filter: blur(1px);
+            }
+            80% {
+                opacity: 1;
+                filter: blur(1px);
+            }
+            100% { 
+                opacity: 0;
+                transform: translate(var(--tx), var(--ty)) scale(1.5);
+                filter: blur(3px);
+            }
+        }
+
+        /* Ripple effect */
+        .ripple {
+            transform-origin: center;
+            animation: ripple 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+
+        .ripple:nth-child(2) { animation-delay: 1s; }
+        .ripple:nth-child(3) { animation-delay: 2s; }
+        .ripple:nth-child(4) { animation-delay: 3s; }
+
+        @keyframes ripple {
+            0% {
+                transform: scale(0.5);
+                opacity: 0.8;
+                stroke-width: 3;
+            }
+            100% {
+                transform: scale(2.5);
+                opacity: 0;
+                stroke-width: 0.5;
+            }
+        }
+
+        /* Interactive hover effects */
+        .interactive {
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+        }
+
+        .interactive:hover {
+            filter: drop-shadow(0 0 40px rgba(255, 255, 255, 0.9));
+            transform: scale(1.2);
+        }
+
+        .interactive:hover .hover-text {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .hover-text {
+            opacity: 0;
+            transform: translateY(15px);
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            font-size: 16px;
+            fill: #ffffff;
+            font-weight: 300;
+            letter-spacing: 2px;
+        }
+
+        /* Breathing effect */
+        .breathe {
+            animation: breathe 6s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+
+        @keyframes breathe {
+            0%, 100% { 
+                transform: scale(1);
+                opacity: 0.6;
+            }
+            50% { 
+                transform: scale(1.08);
+                opacity: 1;
+            }
+        }
+
+        /* Swirl animation */
+        .swirl {
+            transform-origin: center;
+            animation: swirl 12s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+
+        @keyframes swirl {
+            0% { 
+                transform: rotate(0deg) scale(1);
+            }
+            50% {
+                transform: rotate(180deg) scale(1.1);
+            }
+            100% { 
+                transform: rotate(360deg) scale(1);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 850px) {
+            .container {
+                width: 90vw;
+                height: 67.5vw;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <!-- Gradients -->
+                <linearGradient id="gradient1" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" style="stop-color:#667eea;stop-opacity:1" />
+                    <stop offset="100%" style="stop-color:#764ba2;stop-opacity:1" />
+                </linearGradient>
+                
+                <linearGradient id="gradient2" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" style="stop-color:#f093fb;stop-opacity:1" />
+                    <stop offset="100%" style="stop-color:#f5576c;stop-opacity:1" />
+                </linearGradient>
+                
+                <linearGradient id="gradient3" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" style="stop-color:#4facfe;stop-opacity:1" />
+                    <stop offset="100%" style="stop-color:#00f2fe;stop-opacity:1" />
+                </linearGradient>
+
+                <linearGradient id="gradient4" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" style="stop-color:#a8edea;stop-opacity:1" />
+                    <stop offset="100%" style="stop-color:#fed6e3;stop-opacity:1" />
+                </linearGradient>
+                
+                <radialGradient id="centerGlow" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" style="stop-color:#ffffff;stop-opacity:1" />
+                    <stop offset="40%" style="stop-color:#667eea;stop-opacity:0.9" />
+                    <stop offset="70%" style="stop-color:#764ba2;stop-opacity:0.5" />
+                    <stop offset="100%" style="stop-color:#764ba2;stop-opacity:0" />
+                </radialGradient>
+
+                <radialGradient id="softGlow" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" style="stop-color:#ffffff;stop-opacity:0.8" />
+                    <stop offset="100%" style="stop-color:#ffffff;stop-opacity:0" />
+                </radialGradient>
+
+                <filter id="blur-soft">
+                    <feGaussianBlur stdDeviation="5" />
+                </filter>
+
+                <filter id="blur-medium">
+                    <feGaussianBlur stdDeviation="8" />
+                </filter>
+            </defs>
+
+            <!-- Background ambient circles -->
+            <circle cx="400" cy="300" r="320" fill="none" stroke="url(#gradient1)" stroke-width="1" opacity="0.15" class="orbit-fluid-slow"/>
+            <circle cx="400" cy="300" r="280" fill="none" stroke="url(#gradient2)" stroke-width="1" opacity="0.15" class="orbit-fluid-reverse"/>
+            <circle cx="400" cy="300" r="240" fill="none" stroke="url(#gradient3)" stroke-width="1" opacity="0.15" class="orbit-fluid"/>
+
+            <!-- Ripple effects from center -->
+            <g transform="translate(400, 300)">
+                <circle class="ripple" r="50" fill="none" stroke="url(#gradient1)" stroke-width="2" opacity="0.6"/>
+                <circle class="ripple" r="50" fill="none" stroke="url(#gradient2)" stroke-width="2" opacity="0.6"/>
+                <circle class="ripple" r="50" fill="none" stroke="url(#gradient3)" stroke-width="2" opacity="0.6"/>
+                <circle class="ripple" r="50" fill="none" stroke="url(#gradient4)" stroke-width="2" opacity="0.6"/>
+            </g>
+
+            <!-- Flowing outer ring -->
+            <g class="orbit-fluid">
+                <circle cx="400" cy="300" r="290" fill="none" stroke="url(#gradient1)" stroke-width="2.5" stroke-dasharray="60 40" class="flow-path" filter="url(#blur-soft)"/>
+            </g>
+
+            <!-- Middle flowing rings -->
+            <g class="orbit-fluid-reverse">
+                <circle cx="400" cy="300" r="200" fill="none" stroke="url(#gradient2)" stroke-width="3" stroke-dasharray="30 50" opacity="0.5" filter="url(#blur-soft)"/>
+            </g>
+
+            <g class="orbit-fluid-slow">
+                <circle cx="400" cy="300" r="160" fill="none" stroke="url(#gradient3)" stroke-width="2" stroke-dasharray="40 30" opacity="0.5" filter="url(#blur-soft)"/>
+            </g>
+
+            <!-- Inner core with multiple layers -->
+            <circle cx="400" cy="300" r="100" fill="url(#centerGlow)" class="pulse-fluid-slow breathe" filter="url(#blur-medium)"/>
+            <circle cx="400" cy="300" r="75" fill="url(#gradient1)" class="pulse-fluid spin-fluid" opacity="0.9"/>
+            <circle cx="400" cy="300" r="55" fill="url(#gradient2)" class="pulse-fluid-fast spin-fluid-fast" opacity="0.85"/>
+            <circle cx="400" cy="300" r="35" fill="url(#gradient3)" class="pulse-fluid spin-fluid" opacity="0.9"/>
+            <circle cx="400" cy="300" r="18" fill="#ffffff" class="glow-fluid breathe"/>
+
+            <!-- Orbiting elements with smooth motion -->
+            <g class="orbit-fluid">
+                <circle cx="400" cy="80" r="18" fill="url(#gradient1)" class="interactive glow-fluid">
+                    <title>Element Alpha</title>
+                </circle>
+                <text x="400" y="65" text-anchor="middle" class="hover-text">ALPHA</text>
+            </g>
+
+            <g class="orbit-fluid-reverse">
+                <circle cx="600" cy="300" r="15" fill="url(#gradient2)" class="interactive glow-fluid">
+                    <title>Element Beta</title>
+                </circle>
+                <text x="600" y="280" text-anchor="middle" class="hover-text">BETA</text>
+            </g>
+
+            <g class="orbit-fluid-slow">
+                <circle cx="400" cy="520" r="20" fill="url(#gradient3)" class="interactive glow-fluid">
+                    <title>Element Gamma</title>
+                </circle>
+                <text x="400" y="545" text-anchor="middle" class="hover-text">GAMMA</text>
+            </g>
+
+            <g class="orbit-fluid">
+                <circle cx="200" cy="300" r="16" fill="url(#gradient4)" class="interactive glow-fluid">
+                    <title>Element Delta</title>
+                </circle>
+                <text x="200" y="280" text-anchor="middle" class="hover-text">DELTA</text>
+            </g>
+
+            <!-- Floating geometric shapes with organic motion -->
+            <g class="float-fluid">
+                <polygon points="140,180 175,130 210,180 210,240 175,290 140,240" fill="url(#gradient1)" opacity="0.65" class="interactive spin-fluid-slow" filter="url(#blur-soft)"/>
+            </g>
+
+            <g class="float-fluid-delayed">
+                <polygon points="590,180 625,130 660,180 660,240 625,290 590,240" fill="url(#gradient2)" opacity="0.65" class="interactive spin-fluid-slow" filter="url(#blur-soft)"/>
+            </g>
+
+            <g class="float-fluid-delayed-2">
+                <rect x="110" y="380" width="70" height="70" fill="url(#gradient3)" opacity="0.65" class="interactive spin-fluid" transform="rotate(45 145 415)" filter="url(#blur-soft)"/>
+            </g>
+
+            <g class="float-fluid">
+                <rect x="620" y="380" width="70" height="70" fill="url(#gradient4)" opacity="0.65" class="interactive spin-fluid" transform="rotate(45 655 415)" filter="url(#blur-soft)"/>
+            </g>
+
+            <!-- Flowing wave patterns -->
+            <g class="wave-fluid">
+                <path d="M 30 300 Q 80 240 130 300 T 230 300 T 330 300" fill="none" stroke="url(#gradient1)" stroke-width="3" opacity="0.5" filter="url(#blur-soft)"/>
+            </g>
+            <g class="wave-fluid-delayed">
+                <path d="M 30 325 Q 80 265 130 325 T 230 325 T 330 325" fill="none" stroke="url(#gradient2)" stroke-width="3" opacity="0.5" filter="url(#blur-soft)"/>
+            </g>
+            <g class="wave-fluid-delayed-2">
+                <path d="M 30 350 Q 80 290 130 350 T 230 350 T 330 350" fill="none" stroke="url(#gradient3)" stroke-width="3" opacity="0.5" filter="url(#blur-soft)"/>
+            </g>
+
+            <g class="wave-fluid">
+                <path d="M 470 300 Q 520 240 570 300 T 670 300 T 770 300" fill="none" stroke="url(#gradient1)" stroke-width="3" opacity="0.5" filter="url(#blur-soft)"/>
+            </g>
+            <g class="wave-fluid-delayed">
+                <path d="M 470 325 Q 520 265 570 325 T 670 325 T 770 325" fill="none" stroke="url(#gradient2)" stroke-width="3" opacity="0.5" filter="url(#blur-soft)"/>
+            </g>
+            <g class="wave-fluid-delayed-2">
+                <path d="M 470 350 Q 520 290 570 350 T 670 350 T 770 350" fill="none" stroke="url(#gradient3)" stroke-width="3" opacity="0.5" filter="url(#blur-soft)"/>
+            </g>
+
+            <!-- Flowing particles -->
+            <g>
+                <circle class="particle-fluid" cx="400" cy="300" r="5" fill="#ffffff" style="--tx: 120px; --ty: -180px;"/>
+                <circle class="particle-fluid" cx="400" cy="300" r="4" fill="#ffffff" style="--tx: -140px; --ty: 120px;"/>
+                <circle class="particle-fluid" cx="400" cy="300" r="6" fill="#ffffff" style="--tx: 100px; --ty: 140px;"/>
+                <circle class="particle-fluid" cx="400" cy="300" r="4" fill="#ffffff" style="--tx: -120px; --ty: -120px;"/>
+                <circle class="particle-fluid" cx="400" cy="300" r="5" fill="#ffffff" style="--tx: 170px; --ty: 60px;"/>
+            </g>
+
+            <!-- Additional particle stream -->
+            <g>
+                <circle class="particle-fluid" cx="400" cy="300" r="3" fill="#a8edea" style="--tx: -80px; --ty: -160px;"/>
+                <circle class="particle-fluid" cx="400" cy="300" r="4" fill="#fed6e3" style="--tx: 90px; --ty: -140px;"/>
+                <circle class="particle-fluid" cx="400" cy="300" r="3" fill="#a8edea" style="--tx: -100px; --ty: 140px;"/>
+                <circle class="particle-fluid" cx="400" cy="300" r="4" fill="#fed6e3" style="--tx: 110px; --ty: 130px;"/>
+            </g>
+
+            <!-- Decorative flowing lines -->
+            <line x1="400" y1="40" x2="400" y2="90" stroke="url(#gradient1)" stroke-width="2.5" class="pulse-fluid" filter="url(#blur-soft)"/>
+            <line x1="400" y1="510" x2="400" y2="560" stroke="url(#gradient2)" stroke-width="2.5" class="pulse-fluid" filter="url(#blur-soft)"/>
+            <line x1="40" y1="300" x2="90" y2="300" stroke="url(#gradient3)" stroke-width="2.5" class="pulse-fluid" filter="url(#blur-soft)"/>
+            <line x1="710" y1="300" x2="760" y2="300" stroke="url(#gradient4)" stroke-width="2.5" class="pulse-fluid" filter="url(#blur-soft)"/>
+
+            <!-- Corner decorations with glow -->
+            <g class="interactive">
+                <circle cx="60" cy="60" r="12" fill="url(#gradient1)" class="glow-fluid"/>
+                <circle cx="740" cy="60" r="12" fill="url(#gradient2)" class="glow-fluid"/>
+                <circle cx="60" cy="540" r="12" fill="url(#gradient3)" class="glow-fluid"/>
+                <circle cx="740" cy="540" r="12" fill="url(#gradient4)" class="glow-fluid"/>
+            </g>
+
+            <!-- Swirling accent elements -->
+            <g class="swirl" transform="translate(280, 150)">
+                <path d="M 0 0 Q 10 -10 20 0 Q 30 10 20 20 Q 10 30 0 20 Q -10 10 0 0" fill="none" stroke="url(#gradient1)" stroke-width="2" opacity="0.7"/>
+            </g>
+
+            <g class="swirl" transform="translate(520, 450)">
+                <path d="M 0 0 Q 10 -10 20 0 Q 30 10 20 20 Q 10 30 0 20 Q -10 10 0 0" fill="none" stroke="url(#gradient2)" stroke-width="2" opacity="0.7"/>
+            </g>
+
+            <!-- Center text with morphing colors -->
+            <text x="400" y="308" text-anchor="middle" fill="url(#gradient1)" font-size="26" font-weight="300" letter-spacing="5" class="color-morph breathe" style="pointer-events: none; text-transform: uppercase;">
+                FLUID
+            </text>
+
+            <!-- Soft ambient glow overlays -->
+            <circle cx="400" cy="300" r="350" fill="url(#softGlow)" opacity="0.05" class="breathe"/>
+        </svg>
+    </div>
+</body>
+</html>
